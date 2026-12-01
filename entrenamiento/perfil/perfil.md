@@ -54,3 +54,8 @@
 - Llega al fallo a veces, según el día. Pauta: fallo solo en la última serie de los aislamientos; en compuestos y pierna, RIR 1–2.
 - Entrena a horas distintas según el día (en Hevy hay sesiones de las 12:00 a las 20:00).
 - **Compromiso (07-oct-2026): registrar todas las sesiones en Hevy y pasarlas a diario.**
+
+## Suplementación (desde 2026-12-01)
+- Ha comprado: creatina, omega 3, bisglicinato de magnesio y ashwagandha.
+- Creatina monohidrato 3–5 g/día: puede subir 1–2 kg de peso por agua en las primeras semanas → interpretar la báscula con la cintura.
+- Ashwagandha: tomas cortas (≤ 8 semanas) y consultar con un médico si hay problemas de tiroides, hígado o medicación.
