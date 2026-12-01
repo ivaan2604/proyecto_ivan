@@ -147,6 +147,23 @@ describe('tus amortizaciones anticipadas', () => {
     const c = costesPrestamos(d)[0];
     expect([c.ahorro, c.mesesAhorro]).toEqual([r.ahorro, r.meses]);
   });
+  it('el simulador por mes cuadra con la amortización real (2.000 € en el recibo 2)', () => {
+    const d = conCuotas(2, { 2: 200000 });
+    const r = amortizacionesHipoteca(d);
+    const sin = simularAmortizacion(d, { importe: 0, trasCuota: 1, cadaAnio: false, modo: 'plazo' });
+    const con = simularAmortizacion(d, { importe: 200000, trasCuota: 1, cadaAnio: false, modo: 'plazo' });
+    expect(sin.meses - con.meses).toBe(r.meses);
+    expect(Math.abs(sin.intereses - con.intereses - r.ahorro)).toBeLessThan(500);
+  });
+  it('amortizar en el recibo de solo intereses ahorra algo más que justo después', () => {
+    const d = conCuotas(1, {});
+    const o = { importe: 200000, cadaAnio: false, modo: 'plazo' as const };
+    const sin = simularAmortizacion(d, { ...o, importe: 0, trasCuota: 1 });
+    const antes = simularAmortizacion(d, { ...o, trasCuota: 0 });
+    const despues = simularAmortizacion(d, { ...o, trasCuota: 1 });
+    expect(antes.amortizado).toBe(200000);
+    expect(sin.intereses - antes.intereses).toBeGreaterThan(sin.intereses - despues.intereses);
+  });
   it('la amortización temprana ahorra más que la tardía y el total es la suma de cada una', () => {
     const r = amortizacionesHipoteca(conCuotas(40, { 3: 50000, 39: 50000 }));
     expect(r.lista[0].ahorro).toBeGreaterThan(r.lista[1].ahorro);
