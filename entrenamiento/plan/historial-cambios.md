@@ -86,3 +86,7 @@ Se añade una norma: **registrar el 100 % de las sesiones** en Hevy.
 - Mismos ejercicios y split (espalda/bíceps, pierna, pecho/hombro/tríceps); 2–3 sesiones.
 - ~10 % menos de peso, 1 serie menos por ejercicio (2 series), RPE 6–7, sin fallo en ningún ejercicio.
 - Objetivo: disipar fatiga tras 6 semanas con subidas en casi todos los ejercicios. Bloque 2 desde el 7-dic con los objetivos de las últimas sesiones.
+
+## 2026-12-01 — Cierre de noviembre
+- Hevy: 11 entrenamientos en noviembre (octubre: 8). Empata con marzo como mejor mes del último año; en mayo y julio, ~0.
+- Semana de descarga en curso (30-nov a 6-dic).
