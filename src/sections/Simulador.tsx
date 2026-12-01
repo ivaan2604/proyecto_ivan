@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
-import { simularAmortizacion, type OpcionesAmortizacion } from '../lib/derive';
-import { fmtEur, fmtMonthKey } from '../lib/format';
+import { inicioCuotasHipotecaMes, inicioHipotecaMes, simularAmortizacion, tramosHipoteca, type OpcionesAmortizacion } from '../lib/derive';
+import { addMonths, mesesEntre } from '../lib/finance';
+import { currentMonthKey, fmtEur, fmtMonthKey } from '../lib/format';
 import type { AppData } from '../lib/model';
-import { Field, MoneyInput, NumberInput, Segmented } from '../ui/fields';
+import { Field, MoneyInput, Segmented } from '../ui/fields';
 
 const anios = (m: number) => {
   const a = Math.floor(m / 12);
@@ -13,13 +14,30 @@ const anios = (m: number) => {
 /** Qué pasa si amortizas parte de la hipoteca: reduciendo plazo o cuota, una vez o cada año. No guarda nada. */
 export function SimuladorAmortizacion({ d }: { d: AppData }) {
   const [importe, setImporte] = useState(300000);
-  const [anio, setAnio] = useState(2);
   const [cadaAnio, setCadaAnio] = useState(false);
+  // Meses en los que se puede amortizar: desde el primer recibo (o desde hoy) hasta el final del plazo
+  const ini = inicioCuotasHipotecaMes(d);
+  const primerRecibo = inicioHipotecaMes(d) ?? ini;
+  const meses = useMemo(() => {
+    if (!ini || !primerRecibo) return [];
+    const desde = currentMonthKey() > primerRecibo ? currentMonthKey() : primerRecibo;
+    const total = tramosHipoteca(d).n;
+    const lista: string[] = [];
+    for (let k = desde; mesesEntre(ini, k) < total && lista.length < 400; k = addMonths(k, 1)) lista.push(k);
+    return lista;
+  }, [d, ini, primerRecibo]);
+  const [mesElegido, setMes] = useState<string | null>(null);
+  const mes = mesElegido && meses.includes(mesElegido) ? mesElegido : (meses[1] ?? meses[0] ?? null);
+  // Cuota que devuelve capital tras la que amortizas (0 = antes de la primera)
+  const nCuota = (k: string) => (ini ? Math.max(0, mesesEntre(ini, k) + 1) : 1);
   const base: OpcionesAmortizacion = { importe: 0, trasCuota: 1, cadaAnio: false, modo: 'plazo' };
-  const opc = { importe, trasCuota: Math.max(1, Math.round(anio) * 12), cadaAnio };
+  const opc = { importe, trasCuota: mes ? nCuota(mes) : 12, cadaAnio };
+  // Numeración como la del banco: el recibo 1 es el primero que pasan (aunque sea solo de intereses)
+  const etiqueta = (k: string) =>
+    `${fmtMonthKey(k)} · recibo ${primerRecibo ? mesesEntre(primerRecibo, k) + 1 : nCuota(k)}${nCuota(k) === 0 ? ' (solo intereses)' : ''}`;
   const sin = useMemo(() => simularAmortizacion(d, base), [d]); // eslint-disable-line react-hooks/exhaustive-deps
-  const plazo = useMemo(() => simularAmortizacion(d, { ...opc, modo: 'plazo' }), [d, importe, anio, cadaAnio]); // eslint-disable-line react-hooks/exhaustive-deps
-  const cuota = useMemo(() => simularAmortizacion(d, { ...opc, modo: 'cuota' }), [d, importe, anio, cadaAnio]); // eslint-disable-line react-hooks/exhaustive-deps
+  const plazo = useMemo(() => simularAmortizacion(d, { ...opc, modo: 'plazo' }), [d, importe, mes, cadaAnio]); // eslint-disable-line react-hooks/exhaustive-deps
+  const cuota = useMemo(() => simularAmortizacion(d, { ...opc, modo: 'cuota' }), [d, importe, mes, cadaAnio]); // eslint-disable-line react-hooks/exhaustive-deps
   const ahorro = (x: typeof sin) => sin.intereses - x.intereses - x.comision;
   const col = (titulo: string, x: typeof sin, destaca?: boolean) => (
     <div className={`sim-col${destaca ? ' destaca' : ''}`}>
@@ -58,8 +76,12 @@ export function SimuladorAmortizacion({ d }: { d: AppData }) {
         <Field label="Cuánto amortizas">
           <MoneyInput value={importe} onChange={setImporte} />
         </Field>
-        <Field label="Cuándo" hint={`Tras la cuota nº ${opc.trasCuota}`}>
-          <NumberInput value={anio} onChange={(v) => setAnio(Math.max(1, Math.min(25, Math.round(v) || 1)))} suffix="º año" />
+        <Field label="En qué mes" hint="Amortizas justo después de pagar el recibo de ese mes">
+          <select className="input" value={mes ?? ''} onChange={(e) => setMes(e.target.value)} aria-label="Mes de la amortización">
+            {meses.map((k) => (
+              <option key={k} value={k}>{etiqueta(k)}</option>
+            ))}
+          </select>
         </Field>
         <Field label="¿Cuántas veces?">
           <Segmented

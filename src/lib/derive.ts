@@ -1403,7 +1403,7 @@ export function irpfAlquiler(d: AppData) {
 export interface OpcionesAmortizacion {
   /** Importe de cada amortización (céntimos) */
   importe: number;
-  /** Se amortiza justo después de esta cuota (1 = tras la primera) */
+  /** Se amortiza justo después de esta cuota (1 = tras la primera; 0 = antes de la primera que devuelve capital) */
   trasCuota: number;
   /** Repetir la misma amortización cada 12 cuotas hasta acabar */
   cadaAnio: boolean;
@@ -1433,19 +1433,37 @@ export function simularAmortizacion(d: AppData, o: OpcionesAmortizacion): Result
   let plazo = t.n;
   let intereses = t.carencia;
   let amortizado = 0;
+  // Amortizar antes de la primera cuota que devuelve capital (p. ej. el mes del recibo de solo intereses)
+  if (o.importe > 0 && o.trasCuota <= 0) {
+    const x = Math.min(o.importe, saldo);
+    saldo -= x;
+    amortizado += x;
+    if (saldo > 0) {
+      if (o.modo === 'cuota') cuota = pmtMeses(saldo, t.mesesA > 0 ? t.tinA : t.tinB, plazo);
+      else plazo = mesesRestantes(saldo, t.mesesA > 0 ? t.tinA : t.tinB, cuota) ?? plazo;
+    }
+  }
   let i = 0;
   for (; saldo > 0 && i < 600; i++) {
     const tin = i < t.mesesA ? t.tinA : t.tinB;
-    if (t.mesesA > 0 && i === t.mesesA) cuota = pmtMeses(saldo, tin, plazo);
+    if (t.mesesA > 0 && i === t.mesesA) {
+      // Al pasar al tipo B: reduciendo plazo se mantiene la cuota B del cuadro (como en la proyección real) y
+      // se recalcula el plazo; reduciendo cuota se recalcula la cuota sobre el plazo que queda.
+      if (o.modo === 'plazo' && amortizado > 0) plazo = mesesRestantes(saldo, tin, (cuota = t.cuotaB)) ?? plazo;
+      else cuota = pmtMeses(saldo, tin, plazo);
+    }
     const r = tin / 100 / 12;
     const int = Math.round(saldo * r);
     // La última cuota del plazo liquida lo que quede (los redondeos dejan unos céntimos)
-    const pago = plazo <= 1 ? saldo + int : Math.min(cuota, saldo + int);
+    let pago = plazo <= 1 ? saldo + int : Math.min(cuota, saldo + int);
+    // Un resto de menos del 5 % de la cuota se paga con esta misma (como en la proyección real)
+    if (saldo + int - pago < cuota * 0.05) pago = saldo + int;
     intereses += int;
     saldo -= pago - int;
     plazo--;
     const n = i + 1;
     const toca = o.importe > 0 && n >= o.trasCuota && (o.cadaAnio ? (n - o.trasCuota) % 12 === 0 : n === o.trasCuota);
+    // (con trasCuota 0, la primera ya se hizo antes del bucle; las siguientes caen cada 12 cuotas)
     if (toca && saldo > 0) {
       const x = Math.min(o.importe, saldo);
       saldo -= x;
