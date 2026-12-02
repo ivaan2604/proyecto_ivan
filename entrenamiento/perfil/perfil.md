@@ -59,3 +59,4 @@
 - Ha comprado: creatina, omega 3, bisglicinato de magnesio y ashwagandha.
 - Creatina monohidrato 3–5 g/día: puede subir 1–2 kg de peso por agua en las primeras semanas → interpretar la báscula con la cintura.
 - Ashwagandha: tomas cortas (≤ 8 semanas) y consultar con un médico si hay problemas de tiroides, hígado o medicación.
+- Cintura (02-dic): 103 cm a la altura del ombligo → cintura/altura = 0,56. Objetivo: < 94 cm a medio plazo y < 92 cm (relación 0,50) a largo plazo. Medida semanal en `datos/cintura.csv`.
