@@ -90,3 +90,9 @@ Se añade una norma: **registrar el 100 % de las sesiones** en Hevy.
 ## 2026-12-01 — Cierre de noviembre
 - Hevy: 11 entrenamientos en noviembre (octubre: 8). Empata con marzo como mejor mes del último año; en mayo y julio, ~0.
 - Semana de descarga en curso (30-nov a 6-dic).
+- Descarga completada: 01-dic espalda, 02-dic empuje, 03-dic pierna. Peso y cintura pasan a medirse los miércoles en ayunas.
+
+## 2026-12-03 — Bloque 2 (7-dic → ~17-ene, con pausa flexible en Navidad)
+- Mismo split: espalda/bíceps, pierna, pecho/hombro/tríceps (3 días/semana).
+- Cambio: el **gemelo de pie** pasa al **final del día de empuje** (3 × 12–15), porque en el día de pierna se ha quedado sin hacer 3 sesiones seguidas.
+- Objetivos de partida: los de las últimas sesiones de cada día (2026-11-24, 2026-11-25, 2026-11-26).
