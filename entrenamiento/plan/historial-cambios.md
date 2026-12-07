@@ -96,3 +96,8 @@ Se añade una norma: **registrar el 100 % de las sesiones** en Hevy.
 - Mismo split: espalda/bíceps, pierna, pecho/hombro/tríceps (3 días/semana).
 - Cambio: el **gemelo de pie** pasa al **final del día de empuje** (3 × 12–15), porque en el día de pierna se ha quedado sin hacer 3 sesiones seguidas.
 - Objetivos de partida: los de las últimas sesiones de cada día (2026-11-24, 2026-11-25, 2026-11-26).
+
+## 2026-12-07 — Semana 50 (7 al 13 de dic), bloque 2 semana 1
+- Partido (en teoría) sábado 12 por la tarde.
+- Plan: martes 8 espalda y bíceps, miércoles 9 pierna (+ peso y cintura en ayunas), jueves 10 pecho/hombro/tríceps + gemelo. Viernes 11 descanso.
+- Si el partido se confirma, el gemelo no se hace el viernes (víspera).
