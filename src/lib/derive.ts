@@ -1209,6 +1209,16 @@ export function bolsilloReal(d: AppData) {
   return { compra: propio, mesesNegativos, aportado, devuelto, falta: Math.max(0, aportado - devuelto), ganancia: Math.max(0, devuelto - aportado) };
 }
 
+/**
+ * Coste total para ti (sin la hipoteca): lo que ya has puesto de tu bolsillo más lo que aún debes a tu familia.
+ * Al devolverles una cuota, sale de la deuda y entra en lo aportado, así que el total no cambia.
+ */
+export function costeTotalPropio(d: AppData) {
+  const aportado = bolsilloReal(d).aportado;
+  const deudaFamiliar = d.familiar.recibido && d.familiar.importe > 0 ? calendarioDe(d, 'familiar').pendiente : 0;
+  return { aportado, deudaFamiliar, total: aportado + deudaFamiliar };
+}
+
 export interface LineaBolsillo {
   concepto: string;
   /** Céntimos: positivo suma a lo que pones tú, negativo lo resta */

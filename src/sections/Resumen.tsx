@@ -1,6 +1,6 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 import {
-  aportacion, avisos, bolsilloReal, desgloseBolsillo, dineroPropio, fasesResultado, lineaTiempo, patrimonio, recuperacionPrevista, sinReforma, totalesGastos,
+  aportacion, avisos, bolsilloReal, costeTotalPropio, desgloseBolsillo, dineroPropio, fasesResultado, lineaTiempo, patrimonio, recuperacionPrevista, sinReforma, totalesGastos,
 } from '../lib/derive';
 import { daysBetween, fmtDate, fmtEur, fmtInt, fmtMonthKey, todayISO } from '../lib/format';
 import { useData } from '../store';
@@ -45,6 +45,7 @@ export function Resumen() {
   const recPrev = useMemo(() => recuperacionPrevista(d), [d]);
   const bol = useMemo(() => bolsilloReal(d), [d]);
   const desglose = useMemo(() => desgloseBolsillo(d), [d]);
+  const coste = useMemo(() => costeTotalPropio(d), [d]);
   const pat = useMemo(() => patrimonio(d), [d]);
   const fein = d.hipoteca.fein;
   // Con la escritura firmada (o la hipoteca ya recibida) la oferta de la FEIN ya no importa: se deja de mostrar
@@ -121,6 +122,21 @@ export function Resumen() {
                 </li>
               </ul>
             </details>
+          )}
+          {coste.deudaFamiliar > 0 && (
+            <dl className="coste-total">
+              <div>
+                <dt>Te queda por devolver a tu familia</dt>
+                <dd className="num">+ {fmtEur(coste.deudaFamiliar)}</dd>
+              </div>
+              <div className="total">
+                <dt>
+                  Coste total para ti
+                  <small>sin la hipoteca: lo puesto más lo que les devolverás</small>
+                </dt>
+                <dd className="num">{fmtEur(coste.total)}</dd>
+              </div>
+            </dl>
           )}
           <div className="meter tejas" role="progressbar" aria-label="Recuperado" aria-valuenow={Math.round(pctDevuelto * 100)} aria-valuemin={0} aria-valuemax={100}>
             <span style={{ '--p': pctDevuelto } as CSSProperties} />
