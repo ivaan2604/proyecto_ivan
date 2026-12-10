@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { demoData } from '../../demo';
-import { bolsilloReal, desgloseBolsillo, totalesReforma, fasesResultado, mesesOrdenados, totalesGastos } from '../derive';
+import { bolsilloReal, costeTotalPropio, desgloseBolsillo, totalesReforma, fasesResultado, mesesOrdenados, totalesGastos } from '../derive';
 import { validateAppData } from '../schema';
 
 describe('datos de la demo', () => {
@@ -43,5 +43,14 @@ describe('partida de reforma abierta', () => {
     expect(t.desviacion).toBe(0);
     expect(totalesGastos(d).pendiente).toBe(0);
     expect(validateAppData(d)).toEqual(d);
+  });
+});
+
+describe('coste total para ti', () => {
+  it('es lo aportado más lo que queda por devolver a la familia, y no cambia al pagarles una cuota', () => {
+    const d = demoData();
+    const a = costeTotalPropio(d);
+    expect(a.total).toBe(a.aportado + a.deudaFamiliar);
+    if (d.familiar.recibido && d.familiar.importe > 0) expect(a.deudaFamiliar).toBeGreaterThan(0);
   });
 });

@@ -2575,6 +2575,36 @@ td.seg-combo {
   color: var(--hero-ink);
 }
 
+/* Resumen: coste total para ti (lo aportado + lo que debes a tu familia) */
+.coste-total {
+  position: relative;
+  margin: 12px 0 4px;
+  font-size: 13.5px;
+  color: color-mix(in srgb, var(--hero-ink) 88%, transparent);
+}
+.coste-total > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 6px 0;
+  border-top: 1px solid color-mix(in srgb, var(--hero-ink) 14%, transparent);
+}
+.coste-total dt small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.7;
+}
+.coste-total dd {
+  margin: 0;
+  white-space: nowrap;
+}
+.coste-total .total {
+  font-weight: 700;
+  color: var(--hero-ink);
+}
+
 /* Préstamo: resumen de las amortizaciones anticipadas */
 .amortizaciones .stats {
   margin: 4px 0 16px;
