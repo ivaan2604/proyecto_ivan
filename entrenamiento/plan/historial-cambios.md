@@ -101,3 +101,4 @@ Se añade una norma: **registrar el 100 % de las sesiones** en Hevy.
 - Partido (en teoría) sábado 12 por la tarde.
 - Plan: martes 8 espalda y bíceps, miércoles 9 pierna (+ peso y cintura en ayunas), jueves 10 pecho/hombro/tríceps + gemelo. Viernes 11 descanso.
 - Si el partido se confirma, el gemelo no se hace el viernes (víspera).
+- 10-dic: el partido del sábado 12 se cancela → pierna completa el jueves 10; pecho/hombro/tríceps + gemelo el viernes 11 o sábado 12. Peso y cintura del miércoles 9 sin registrar.
