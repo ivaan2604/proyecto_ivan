@@ -54,3 +54,19 @@ describe('coste total para ti', () => {
     if (d.familiar.recibido && d.familiar.importe > 0) expect(a.deudaFamiliar).toBeGreaterThan(0);
   });
 });
+
+describe('pagos extra a los préstamos', () => {
+  it('un pago extra a la familia sube lo aportado, baja la deuda y deja igual el coste total', () => {
+    const d = demoData();
+    const antes = costeTotalPropio(d);
+    d.cuotas.familiar = [{ id: 'x', fecha: '2025-04-01', cuota: null, interes: null, anticipada: 100000 }];
+    const sinExtra = costeTotalPropio({ ...d, cuotas: { ...d.cuotas, familiar: [{ ...d.cuotas.familiar[0], anticipada: 0 }] } });
+    const conExtra = costeTotalPropio(d);
+    expect(conExtra.aportado - sinExtra.aportado).toBe(100000);
+    expect(sinExtra.deudaFamiliar - conExtra.deudaFamiliar).toBe(100000);
+    expect(conExtra.total).toBe(sinExtra.total);
+    expect(desgloseBolsillo(d).total).toBe(bolsilloReal(d).aportado);
+    expect(desgloseBolsillo(d).lineas.some((l) => l.concepto === 'Pagos extra a tu familia')).toBe(true);
+    expect(antes.total).toBeGreaterThan(0);
+  });
+});

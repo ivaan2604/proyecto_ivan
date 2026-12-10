@@ -1200,18 +1200,26 @@ export function sinReforma(d: AppData): AppData {
  * Lo que de verdad ha salido de tu bolsillo: lo pagado de la compra con tu dinero y cada mes en
  * negativo. Los meses en positivo te lo van devolviendo; cuando llegue a 0, empiezas a ganar.
  */
+/** Pagos extra (amortizaciones anticipadas) hechos a la hipoteca y al préstamo familiar: salen de tu bolsillo. */
+export function amortizacionesPagadas(d: AppData): number {
+  const hip = d.hipoteca.recibida && d.hipoteca.importe > 0 ? calendarioDe(d, 'hipoteca').totalAnticipado : 0;
+  const fam = d.familiar.recibido && d.familiar.importe > 0 ? calendarioDe(d, 'familiar').totalAnticipado : 0;
+  return hip + fam;
+}
+
 export function bolsilloReal(d: AppData) {
   const { propio } = dineroPropio(d);
   const meses = mesesOrdenados(d).map((k) => totalesMes(d.meses[k]).beneficio);
   const mesesNegativos = -meses.filter((b) => b < 0).reduce((a, b) => a + b, 0);
   const devuelto = meses.filter((b) => b > 0).reduce((a, b) => a + b, 0);
-  const aportado = propio + mesesNegativos;
-  return { compra: propio, mesesNegativos, aportado, devuelto, falta: Math.max(0, aportado - devuelto), ganancia: Math.max(0, devuelto - aportado) };
+  const anticipadas = amortizacionesPagadas(d);
+  const aportado = propio + mesesNegativos + anticipadas;
+  return { compra: propio, mesesNegativos, anticipadas, aportado, devuelto, falta: Math.max(0, aportado - devuelto), ganancia: Math.max(0, devuelto - aportado) };
 }
 
 /**
  * Coste total para ti (sin la hipoteca): lo que ya has puesto de tu bolsillo más lo que aún debes a tu familia.
- * Al devolverles una cuota, sale de la deuda y entra en lo aportado, así que el total no cambia.
+ * Al devolverles una cuota o un pago extra, sale de la deuda y entra en lo aportado, así que el total no cambia.
  */
 export function costeTotalPropio(d: AppData) {
   const aportado = bolsilloReal(d).aportado;
@@ -1255,6 +1263,10 @@ export function desgloseBolsillo(d: AppData): { lineas: LineaBolsillo[]; total: 
     const b = totalesMes(d.meses[k]).beneficio;
     if (b < 0) lineas.push({ concepto: `Mes de ${fmtMonthKey(k)} en negativo`, importe: -b });
   }
+  const famExtra = d.familiar.recibido && d.familiar.importe > 0 ? calendarioDe(d, 'familiar').totalAnticipado : 0;
+  const hipExtra = amortizacionesPagadas(d) - famExtra;
+  if (famExtra) lineas.push({ concepto: 'Pagos extra a tu familia', importe: famExtra, detalle: 'aparte de la cuota: baja lo que les debes' });
+  if (hipExtra) lineas.push({ concepto: 'Amortizaciones anticipadas de la hipoteca', importe: hipExtra });
   return { lineas, total: lineas.reduce((a, l) => a + l.importe, 0) };
 }
 
