@@ -97,8 +97,12 @@ export function Resumen() {
             </span>
           </div>
           <div className="hero-sub">
-            {bol.mesesNegativos > 0
-              ? `Compra ${fmtEur(bol.compra)} + meses en negativo ${fmtEur(bol.mesesNegativos)}`
+            {bol.mesesNegativos > 0 || bol.anticipadas > 0
+              ? [
+                  `Compra ${fmtEur(bol.compra)}`,
+                  bol.mesesNegativos > 0 && `meses en negativo ${fmtEur(bol.mesesNegativos)}`,
+                  bol.anticipadas > 0 && `pagos extra ${fmtEur(bol.anticipadas)}`,
+                ].filter(Boolean).join(' + ')
               : recibido > 0
                 ? `Pagado ${fmtEur(g.pagado)} − ${fmtEur(recibido)} con dinero prestado`
                 : 'Lo pagado de la compra con tu dinero. Cada mes en negativo se sumará aquí.'}
