@@ -103,3 +103,7 @@ Se añade una norma: **registrar el 100 % de las sesiones** en Hevy.
 - Si el partido se confirma, el gemelo no se hace el viernes (víspera).
 - 10-dic: el partido del sábado 12 se cancela → pierna completa el jueves 10; pecho/hombro/tríceps + gemelo el viernes 11 o sábado 12. Peso y cintura del miércoles 9 sin registrar.
 - 11-dic: el gemelo tampoco se hizo al final del empuje (4.ª vez). Cambio: **gemelo al principio del día de empuje**, como parte del calentamiento (3 × 15, 30 kg).
+
+## 2026-12-15 — Semana 51 (14 al 20 de dic), bloque 2 semana 2
+- Sin partido el fin de semana.
+- Lunes 14: empuje (Smith, gimnasio lleno). Plan: martes 15 espalda y bíceps; miércoles 16 peso y cintura; jueves 17 o viernes 18 pierna.
