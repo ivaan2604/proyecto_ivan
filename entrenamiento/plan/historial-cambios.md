@@ -107,3 +107,5 @@ Se añade una norma: **registrar el 100 % de las sesiones** en Hevy.
 ## 2026-12-15 — Semana 51 (14 al 20 de dic), bloque 2 semana 2
 - Sin partido el fin de semana.
 - Lunes 14: empuje (Smith, gimnasio lleno). Plan: martes 15 espalda y bíceps; miércoles 16 peso y cintura; jueves 17 o viernes 18 pierna.
+- 16-dic: **gemelo fuera del plan** (6 sesiones seguidas sin hacerlo; lo decide Iván). El fútbol ya le da estímulo de gemelo.
+- 16-dic: lumbar cargada tras la pierna (2.º aviso en una semana, tras el del 10-dic). El rumano se queda en 20/lado hasta que esté a 0; en los remos, pecho bien apoyado. Si sigue la próxima semana, fisio.

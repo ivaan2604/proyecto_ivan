@@ -63,3 +63,4 @@
 - 02-dic: propone retrasar el desayuno a ~10:30 los días de teletrabajo. Se prueba 2 semanas; solo funciona si baja el total del día (sin compensar a mediodía ni por la tarde). Si el hambre de la mañana no se aguanta, se vuelve a las 8.
 - 10-dic: molestia lumbar leve en el día de pierna (rumano se quedó en 20/lado por precaución). Ya no le duele; él la atribuye a 2 días seguidos sentado (trabajo + estudio). Vigilar en la próxima pierna. Semáforo como la rodilla. Junto con el dolor dorsal al estar sentado (desde finales de octubre), refuerza la recomendación de ir al fisio.
 - Extensión de cuádriceps: vale a una pierna o bilateral según haya máquina libre; se registra cada variante por separado.
+- 16-dic: lumbar cargada tras la pierna (2.º aviso en una semana). Rodilla bien. Gemelo eliminado del plan.
