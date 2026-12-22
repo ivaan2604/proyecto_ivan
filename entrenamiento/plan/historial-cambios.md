@@ -109,3 +109,4 @@ Se añade una norma: **registrar el 100 % de las sesiones** en Hevy.
 - Lunes 14: empuje (Smith, gimnasio lleno). Plan: martes 15 espalda y bíceps; miércoles 16 peso y cintura; jueves 17 o viernes 18 pierna.
 - 16-dic: **gemelo fuera del plan** (6 sesiones seguidas sin hacerlo; lo decide Iván). El fútbol ya le da estímulo de gemelo.
 - 16-dic: lumbar cargada tras la pierna (2.º aviso en una semana, tras el del 10-dic). El rumano se queda en 20/lado hasta que esté a 0; en los remos, pecho bien apoyado. Si sigue la próxima semana, fisio.
+- 22-dic: **aductores añadidos al día de pierna** (2 × 15, al final, junto a los abductores). Motivo: prevención de lesiones de ingle en fútbol. Abductores se mantienen por la rodilla (dolor femoropatelar).
