@@ -110,3 +110,8 @@ Se añade una norma: **registrar el 100 % de las sesiones** en Hevy.
 - 16-dic: **gemelo fuera del plan** (6 sesiones seguidas sin hacerlo; lo decide Iván). El fútbol ya le da estímulo de gemelo.
 - 16-dic: lumbar cargada tras la pierna (2.º aviso en una semana, tras el del 10-dic). El rumano se queda en 20/lado hasta que esté a 0; en los remos, pecho bien apoyado. Si sigue la próxima semana, fisio.
 - 22-dic: **aductores añadidos al día de pierna** (2 × 15, al final, junto a los abductores). Motivo: prevención de lesiones de ingle en fútbol. Abductores se mantienen por la rodilla (dolor femoropatelar).
+
+## 2026-12-27 — Semana 53 (27-dic al 2-ene), fiestas
+- Iván entrena domingo 27 (espalda), lunes 28 y martes 29; miércoles 30 a viernes 1 sin gimnasio.
+- Domingo 27: viene de días de fiesta y ha dormido mal → espalda de mantenimiento: pesos del 21-dic, sin subir, RPE 7–8, sin fallo. Regla: si la 1.ª serie del jalón va a RPE 9, bajar 5 kg en todo.
+- Lunes 28: pierna (normal, con aductores; rumano 20/lado si la lumbar está a 0). Martes 29: pecho, hombro y tríceps.
